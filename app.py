@@ -28,7 +28,7 @@ with col2:
 
 
 
-model = joblib.load("models/best_model.joblib")
+model = joblib.load("best_model.joblib")
 
 
 input_data = pd.DataFrame({

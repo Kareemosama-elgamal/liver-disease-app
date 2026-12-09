@@ -33,7 +33,7 @@ This version of the project includes:
 4. The Streamlit app accepts patient input and returns a prediction.
 
 ## Live Demo
-
+https://liver-disease-app-hkfwtzwftrpsdgczbvp7ix.streamlit.app/
 
 
 ## Project Structure

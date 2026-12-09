@@ -1,107 +1,59 @@
-# Liver Disease Classification Project
+# Liver Disease Prediction
 
-This project builds a machine learning system to predict liver disease from patient health indicators. It includes data analysis, model training, evaluation, comparison of multiple classifiers, and an interactive Streamlit web app.
+A machine learning project that predicts liver disease from eight blood test values. It covers data analysis, training and comparing six classifiers, and a Streamlit web app for real-time prediction.
+
+## Live Demo
+
+Try the deployed app: **https://liver-disease-app-hkfwtzwftrpsdgczbvp7ix.streamlit.app/**
 
 ## Dataset
 
-The dataset used in this project is available from Kaggle:
-https://www.kaggle.com/datasets/abhi8923shriv/liver-disease-patient-dataset/data
+[Indian Liver Patient dataset on Kaggle](https://www.kaggle.com/datasets/abhi8923shriv/liver-disease-patient-dataset/data) (about 30,000 records). The target column is `Result`; the app treats 1 as liver disease and 0 as healthy.
 
-The target column is Result, where:
-- 1 = Liver disease present
-- 2 = Liver disease not present
+Input features: Total Bilirubin, Direct Bilirubin, Alkaline Phosphotase, SGPT, SGOT, Total Proteins, Albumin, A/G Ratio.
 
-## What’s New
+## Models and Results
 
-This version of the project includes:
-- A Streamlit-based GUI for real-time prediction in app.py
-- Multiple trained classification models
-- A deployed web app on Streamlit Community Cloud
+Logistic Regression, Decision Tree, Random Forest, KNN, Naive Bayes and SVM were trained and compared on the test set. Random Forest performed best and is the model used in the app.
 
-## Features
+| Model | Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|---|---|---|---|---|
+| Random Forest | 0.997 | 0.996 | 0.999 | 0.998 | 0.999 |
+| KNN | 0.990 | 0.993 | 0.993 | 0.993 | 0.994 |
+| Decision Tree | 0.988 | 0.991 | 0.992 | 0.991 | 0.985 |
+| SVM | 0.737 | 0.740 | 0.972 | 0.841 | 0.810 |
+| logistic regression | 0.722 | 0.739 | 0.942 | 0.829 | 0.767 |
+| Naive Bayes | 0.573 | 0.964 | 0.417 | 0.582 | 0.689 |
 
-- Predicts whether a patient is likely to have liver disease
-- Provides an easy-to-use web interface for medical input values
-- Compares several machine learning models for performance
-- Includes saved evaluation results for analysis
-
-## How It Works
-
-1. The dataset is loaded and preprocessed.
-2. Multiple classification models are trained and evaluated.
-3. The best-performing model is saved for deployment.
-4. The Streamlit app accepts patient input and returns a prediction.
-
-## Live Demo
-https://liver-disease-app-hkfwtzwftrpsdgczbvp7ix.streamlit.app/
-
+Detailed classification reports are in `results/`.
 
 ## Project Structure
 
-- app.py - Streamlit web application for prediction
-- data/ - Training and testing datasets
-- models/ - Trained model files, including best_model.joblib
-- notebooks/ - Jupyter notebooks for EDA and model development
-- results/ - CSV files with model metrics and classification reports
-
-## Models Used
-
-The following models were implemented and compared:
-
-- Logistic Regression
-- Decision Tree Classifier
-- Random Forest Classifier
-- K-Nearest Neighbors (KNN)
-- Naive Bayes Classifier
-- Support Vector Machine (SVM)
-
-## Evaluation Metrics
-
-The notebooks and result files include metrics such as:
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- ROC AUC
-- Classification report
-
-## Requirements
-
-Install the required Python packages:
-
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn joblib streamlit jupyter
+```
+app.py             Streamlit app
+requirements.txt   Python dependencies
+models/            best_model.joblib (Random Forest)
+data/              Liver.csv and the train/test splits
+notebooks/         EDA and one notebook per model, plus model comparison
+results/           Metrics and classification reports (CSV)
+docs/              Presentation (.pptx) and exported notebook (.html)
 ```
 
-## How to Run Locally
-
-1. Open the project folder.
-2. Start the Streamlit app:
+## Run Locally
 
 ```bash
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-3. Open the notebook files in the notebooks folder for model training and comparison.
+The app opens at http://localhost:8501.
 
-## Results
+## Try It
 
-The trained model results are saved in the results folder, including files such as:
+Healthy example: Total Bilirubin 0.8, Direct Bilirubin 0.2, Alkaline Phosphotase 180, SGPT 25, SGOT 22, Total Proteins 7.0, Albumin 4.5, A/G Ratio 1.4.
 
-- decisiontree_results.csv
-- decisiontree_classification_report.csv
-- KNN_results.csv
-- KNN_classification_report.csv
-- logisticregression_results.csv
-- logisticregression_classification_report.csv
-- NaiveBayes_results.csv
-- NaiveBayes_classification_report.csv
-- randomforest_results.csv
-- randomforest_classification_report.csv
-- svm_results.csv
-- svm_classification_report.csv
+Patient example: Total Bilirubin 7.5, Direct Bilirubin 3.8, Alkaline Phosphotase 420, SGPT 180, SGOT 165, Total Proteins 5.4, Albumin 2.6, A/G Ratio 0.6.
 
-## Notes
+## Disclaimer
 
-This project is intended for educational and demonstration purposes, showing how to build, evaluate, compare, and deploy a healthcare prediction model using Python and Streamlit.
+For educational purposes only. This is not a medical diagnosis; always consult a doctor.
